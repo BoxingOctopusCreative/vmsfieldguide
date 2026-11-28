@@ -38,13 +38,16 @@
 	}
 
 	const sectionLinks = /** @type {Array<[string, string]>} */ ([
-		['basics', 'Basics'], ['keys', 'Keys'], ['files', 'Files'], ['dirs', 'Directories'], ['info', 'System Info'],
+		['basics', 'Basics'], ['help', 'Help'], ['keys', 'Keys'], ['files', 'Files'], ['dirs', 'Directories'], ['info', 'System Info'],
 		['procs', 'Processes & Batch'], ['symbols', 'Symbols & Logicals'], ['users', 'Users'], ['net', 'TCP/IP & SSH'],
 		['admin', 'Admin & Shutdown']
 	]);
+	// HELP comes straight after the basics, ahead of the keys and the other tables.
+	let helpSection = $derived(filtered.filter((s) => s.id === 'help'));
+	let otherSections = $derived(filtered.filter((s) => s.id !== 'help'));
 	const notes = [
 		['Files Have Versions', 'Every save creates <code>;2</code>, <code>;3</code>, and so on. Nothing is overwritten. <code>PURGE</code> deletes the old versions, and <code>DELETE</code> needs a version number (<code>;*</code> for all of them).'],
-		['Case-Insensitive Commands', 'DCL uppercases what you type. Commands and qualifiers can be shortened to any unique prefix: <code>DIR</code>, <code>SH DEF</code>, <code>DEL</code>.'],
+		['Case-Insensitive Commands', 'DCL uppercases commands, qualifiers and unquoted parameters, but not everything: text in quotes keeps its case, so <code>WRITE SYS$OUTPUT "fred"</code> prints <code>fred</code>, and with <code>SET PROCESS/PARSE_STYLE=EXTENDED</code> file names on ODS-5 disks can keep theirs (see <code>HELP SET PROCESS /PARSE_STYLE</code>). Commands and qualifiers can be shortened to any unique prefix: <code>DIR</code>, <code>SH DEF</code>, <code>DEL</code>.'],
 		['Qualifiers Use Slashes', 'Options are <code>/QUALIFIER</code> or <code>/QUALIFIER=value</code>, e.g. <code>DIRECTORY/SIZE/DATE</code>. <code>/NO…</code> turns one off.'],
 		['Wildcards', '<code>*</code> matches any characters, <code>%</code> matches exactly one, and <code>[...]</code> searches every subdirectory below the current one.'],
 		['Logical Names', 'Named aliases for devices, directories or files, like <code>SYS$LOGIN</code> (your home) and <code>SYS$SYSTEM</code>. Use them anywhere a path goes.'],
@@ -52,7 +55,7 @@
 	];
 	const keys = [
 		['↑ / ↓', 'Recall earlier commands'], ['Ctrl-Y', 'Interrupt the running program'], ['Ctrl-C', 'Cancel (many programs treat it like Ctrl-Y)'],
-		['Ctrl-Z', 'End of input, or exit a utility'], ['Ctrl-T', 'Show what your process is doing'], ['Ctrl-U', 'Erase the current line'],
+		['Ctrl-Z', 'Send end-of-file to the program reading the terminal. Many utilities exit when they see it'], ['Ctrl-T', 'Show what your process is doing'], ['Ctrl-U', 'Erase the current line'],
 		['Ctrl-S / Q', 'Pause / resume output'], ['Ctrl-O', 'Discard output until pressed again'], ['-', 'At line end: continue the command on the next line']
 	];
 </script>
@@ -60,7 +63,7 @@
 <Seo title="OpenVMS Field Notes" description="Everyday OpenVMS DCL commands and concepts for newcomers, plus notes for running OpenVMS x86-64 under QEMU on a Mac." />
 
 <Banner eyebrow="OpenVMS x86-64 V9.2-3 · DCL quick reference" title="OpenVMS Field Notes">
-	The commands and ideas you need most in your first weeks on VMS. Coming from Unix? <a href={resolve('/compare')}>VMS vs. Unix</a> maps the commands you already know. Want to run VMS yourself? <a href={resolve('/qemu')}>Run It on a Mac</a> walks through it. Click any command to copy it.
+	The commands and ideas you need most in your first weeks on VMS. Each row is one example of a common use, not a full description of the command: most have many more qualifiers, and <code>HELP</code> on the system covers them all. Coming from Unix? <a href={resolve('/compare')}>VMS vs. Unix</a> maps the commands you already know. Want to run VMS yourself? <a href={resolve('/qemu')}>Run It on a Mac</a> walks through it. Click any command to copy it.
 </Banner>
 
 <StickyBar>
@@ -73,7 +76,7 @@
     <Card class="gap-3.5 p-[18px]">
       <div class="spec-line">
         <div class="spec-parts" aria-label="File specification anatomy">
-          <span><b class="hl-var">MYNODE::</b><small>node</small></span>
+          <span><b class="hl-var">MYNODE::</b><small>DECnet node</small></span>
           <span><b class="hl-num">DKA0:</b><small>device</small></span>
           <span><b class="hl-path">[SYSTEM.NOTES]</b><small>directory</small></span>
           <span><b class="hl-str">TODO</b><small>name</small></span>
@@ -81,7 +84,7 @@
           <span><b class="hl-cmd">;3</b><small>version</small></span>
         </div>
       </div>
-      <p>A full file specification. You usually type only the parts you need: <code>TODO.TXT</code> means the newest version in your current directory.</p>
+      <p>A full file specification. You usually type only the parts you need: <code>TODO.TXT</code> means the newest version in your current directory. The node is a DECnet node name or address, not an IP host name, and can carry a quoted user name and password for the remote system: <code>MYNODE"JDOE password"::</code>.</p>
     </Card>
     <div class="notes">
       {#each notes as [title, body] (title)}
@@ -89,6 +92,10 @@
       {/each}
     </div>
 </section>
+
+{#each helpSection as s (s.id)}
+	{@render table(s)}
+{/each}
 
 {#snippet table(/** @type {(typeof filtered)[number]} */ s)}
 	<section id={s.id} hidden={term !== '' && s.shown.length === 0}>
@@ -114,6 +121,7 @@
 
 <section id="keys" bind:this={staticEls.keys} hidden={staticHit.keys === false}>
     <h2>Keys at the <code>$</code> Prompt</h2>
+    <p class="intro">With the usual terminal settings. Command recall and line editing depend on the terminal's line-editing mode (<code>HELP SET TERMINAL /EDIT_MODE</code>), and <code>Ctrl-Y</code> and <code>Ctrl-T</code> can be turned off with <code>SET NOCONTROL</code>.</p>
     <div class="keys">
       {#each keys as [key, what] (key)}
         <div><Kbd>{key}</Kbd><span>{what}</span></div>
@@ -121,7 +129,7 @@
     </div>
 </section>
 
-{#each filtered as s (s.id)}
+{#each otherSections as s (s.id)}
 	{@render table(s)}
 {/each}
 
