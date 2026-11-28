@@ -178,7 +178,7 @@ export const groups = [
 			{ dcl: 'BACKUP [...]*.*;* SAVE.BCK/SAVE_SET', unix: 'tar cf save.tar .' },
 			{ dcl: 'BACKUP/LIST SAVE.BCK/SAVE_SET', unix: 'tar tf save.tar' },
 			{ dcl: 'BACKUP SAVE.BCK/SAVE_SET [.RESTORE...]', unix: 'tar xf save.tar -C restore', note: 'Restores into a RESTORE subdirectory.' },
-			{ dcl: 'REPLY/ALL "Going down in 5 minutes"', unix: 'wall "Going down in 5 minutes"' },
+			{ dcl: 'REPLY/ALL "Going down in 5 minutes"', unix: 'wall "Going down in 5 minutes"', note: 'Reaches only terminals that accept broadcasts (SET TERMINAL/BROADCAST). Needs OPER.' },
 			{ dcl: '@SYS$SYSTEM:SHUTDOWN', unix: 'sudo shutdown -h now', note: 'Interactive: it asks whether to reboot, so it also covers `shutdown -r`.' }
 		]
 	},

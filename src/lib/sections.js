@@ -3,6 +3,38 @@
 
 export const sections = [
   {
+    "id": "help",
+    "title": "Getting Help",
+    "intro": "Start here. Every command, qualifier and message is documented on the system itself, and that help is the authority for anything this page leaves out.",
+    "heads": [
+      "Command",
+      "What it does"
+    ],
+    "rows": [
+      {
+        "cmd": "<code>HELP</code>",
+        "copy": "HELP",
+        "desc": "Built-in help for every command. At each <code>Topic?</code> prompt, type a subtopic, <code>?</code> to list them again, or Return to go back."
+      },
+      {
+        "cmd": "<code>HELP SET DEFAULT</code>",
+        "copy": "HELP SET DEFAULT",
+        "desc": "Go straight to one command."
+      },
+      {
+        "cmd": "<code>HELP DIRECTORY /SIZE</code>",
+        "copy": "HELP DIRECTORY /SIZE",
+        "desc": "One qualifier of one command."
+      },
+      {
+        "cmd": "<code>HELP/MESSAGE NOCOMD</code>",
+        "copy": "HELP/MESSAGE NOCOMD",
+        "desc": "Explain an error code from a <code>%FACILITY-L-CODE</code> message."
+      }
+    ],
+    "after": null
+  },
+  {
     "id": "files",
     "title": "Files",
     "intro": null,
@@ -228,7 +260,7 @@ export const sections = [
       {
         "cmd": "<code>SHOW LICENSE</code>",
         "copy": "SHOW LICENSE",
-        "desc": "Loaded licenses (PAKs)."
+        "desc": "Licenses loaded and active on this system. A PAK (Product Authorization Key) is not itself a license: you register a PAK to create one. See <code>HELP LICENSE</code>."
       },
       {
         "cmd": "<code>PRODUCT SHOW PRODUCT</code>",
@@ -449,7 +481,7 @@ export const sections = [
       {
         "cmd": "<code>EXIT</code>",
         "copy": "EXIT",
-        "desc": "Leave AUTHORIZE."
+        "desc": "Leave AUTHORIZE. <kbd>Ctrl-Z</kbd> does the same."
       }
     ],
     "after": null
@@ -501,12 +533,12 @@ export const sections = [
       {
         "cmd": "<code>@SSH$ROOT:[BIN]SSH$DEFINE_COMMANDS.COM ALL</code>",
         "copy": "@SSH$ROOT:[BIN]SSH$DEFINE_COMMANDS.COM ALL",
-        "desc": "Define SSHSHOW, SSHSTART, SSHSTOP and SSHVERSION."
+        "desc": "Define the SSH client commands (<code>SSH</code>, <code>SCP</code>, <code>SFTP</code>…) as symbols in this process. Put it in <code>LOGIN.COM</code> to keep them."
       },
       {
-        "cmd": "<code>SSHSHOW</code>",
-        "copy": "SSHSHOW",
-        "desc": "Running SSH server processes and connections."
+        "cmd": "<code>TCPIP SHOW SERVICE SSHD22/FULL</code>",
+        "copy": "TCPIP SHOW SERVICE SSHD22/FULL",
+        "desc": "The SSH server's service: its state, port and process settings."
       },
       {
         "cmd": "<code>TYPE SSH$ROOT:[ETC]SSHD_CONFIG</code>",
@@ -518,23 +550,13 @@ export const sections = [
   },
   {
     "id": "admin",
-    "title": "Admin, Help &amp; Shutdown",
+    "title": "Admin &amp; Shutdown",
     "intro": null,
     "heads": [
       "Command",
       "What it does"
     ],
     "rows": [
-      {
-        "cmd": "<code>HELP</code>",
-        "copy": "HELP",
-        "desc": "Built-in help for every command. <code>HELP SET DEFAULT</code> drills in."
-      },
-      {
-        "cmd": "<code>HELP/MESSAGE NOCOMD</code>",
-        "copy": "HELP/MESSAGE NOCOMD",
-        "desc": "Explain an error code from a <code>%FACILITY-L-CODE</code> message."
-      },
       {
         "cmd": "<code>EDIT/TPU SYS$MANAGER:SYSTARTUP_VMS.COM</code>",
         "copy": "EDIT/TPU SYS$MANAGER:SYSTARTUP_VMS.COM",
@@ -548,7 +570,7 @@ export const sections = [
       {
         "cmd": "<code>REPLY/ALL \"Going down in 5 minutes\"</code>",
         "copy": "REPLY/ALL \"Going down in 5 minutes\"",
-        "desc": "Broadcast to all terminals."
+        "desc": "Send a message to every terminal that accepts broadcasts (see <code>HELP SET TERMINAL /BROADCAST</code>). Needs OPER privilege."
       },
       {
         "cmd": "<code>BACKUP [...]*.*;* DKA100:SAVE.BCK/SAVE_SET</code>",
