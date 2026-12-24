@@ -1,7 +1,6 @@
 <script>
 	import '../app.css';
 	import { resolve } from '$app/paths';
-	import { onMount } from 'svelte';
 	import { ThemeProvider } from 'flowbite-svelte';
 	import { SquareTerminal } from '@lucide/svelte';
 	import SiteHeader from '#lib/SiteHeader.svelte';
@@ -9,10 +8,6 @@
 	import { siteName } from '#lib/site.js';
 
 	let { children } = $props();
-
-	// Prerendered with the build year, then corrected in the browser so it's always the current year.
-	let year = $state(new Date().getFullYear());
-	onMount(() => (year = new Date().getFullYear()));
 
 	const links = [
 		{ href: resolve('/compare'), label: 'VMS vs. Unix' },
@@ -38,9 +33,13 @@
 		<footer class="site-footer">
 			<div class="wrap">
 				<div>
+					<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">
+						<img src="/cc-by-nc-sa.svg" alt="CC BY-NC-SA 4.0" width="100" height="35" />
+					</a>
 					<p>
 						<a href="https://boxingoctop.us" target="_blank" rel="noopener">A Boxing Octopus Creative Project</a>.
-						Copyright {year}. All rights reserved.
+						Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="license noopener">CC BY-NC-SA 4.0</a>, except for third-party material.
+						Code samples: <a href="/LICENSE-MIT.txt" target="_blank" rel="noopener">MIT</a>.
 					</p>
 				</div>
 				<p class="trademark">

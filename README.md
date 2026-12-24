@@ -40,6 +40,17 @@ config is needed.
 Canonical URLs, Open Graph tags, `robots.txt` and the sitemap need the site's absolute address. On Vercel it comes from
 the production domain automatically; set `SITE_URL` (for example `https://vms.example.com`) to use a custom domain.
 
+## License
+
+[![CC BY-NC-SA 4.0](static/cc-by-nc-sa.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+
+| What | License |
+| --- | --- |
+| Code samples: the commands and snippets shown on the site, plus `static/install/mac.sh` | [MIT](LICENSE-MIT) |
+| Everything else: text, design and site code | [CC BY-NC-SA 4.0](LICENSE) |
+| Release scripts in `scripts/release` | MPL 2.0 |
+| Third-party material, including the OpenVMS logo and astr0baby's patches and boot recipe | Their own terms |
+
 ---
 
-A [Boxing Octopus Creative](https://boxingoctop.us) Project.
+[A Boxing Octopus Creative Project](https://boxingoctop.us).
