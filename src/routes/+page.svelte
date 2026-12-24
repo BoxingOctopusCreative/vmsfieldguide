@@ -71,70 +71,72 @@
 	<SectionLinks links={sectionLinks} />
 </StickyBar>
 
-<section id="basics" bind:this={staticEls.basics} hidden={staticHit.basics === false}>
-    <h2>How VMS Thinks</h2>
-    <Card class="gap-3.5 p-[18px]">
-      <div class="spec-line">
-        <div class="spec-parts" aria-label="File specification anatomy">
-          <span><b class="hl-var">MYNODE::</b><small>DECnet node</small></span>
-          <span><b class="hl-num">DKA0:</b><small>device</small></span>
-          <span><b class="hl-path">[SYSTEM.NOTES]</b><small>directory</small></span>
-          <span><b class="hl-str">TODO</b><small>name</small></span>
-          <span><b class="hl-flag">.TXT</b><small>type</small></span>
-          <span><b class="hl-cmd">;3</b><small>version</small></span>
-        </div>
-      </div>
-      <p>A full file specification. You usually type only the parts you need: <code>TODO.TXT</code> means the newest version in your current directory. The node is a DECnet node name or address, not an IP host name, and can carry a quoted user name and password for the remote system: <code>MYNODE"JDOE password"::</code>.</p>
-    </Card>
-    <div class="notes">
-      {#each notes as [title, body] (title)}
-        <Card><h3>{title}</h3><p class="text-sm text-muted">{@html body}</p></Card>
-      {/each}
-    </div>
-</section>
-
-{#each helpSection as s (s.id)}
-	{@render table(s)}
-{/each}
-
-{#snippet table(/** @type {(typeof filtered)[number]} */ s)}
-	<section id={s.id} hidden={term !== '' && s.shown.length === 0}>
-		<h2>{@html s.title}</h2>
-		{#if s.intro}<p class="intro">{@html s.intro}</p>{/if}
-		<div class="cmd-table">
-			<Table hoverable>
-				<TableHead>{#each s.heads as h (h)}<TableHeadCell>{h}</TableHeadCell>{/each}</TableHead>
-				<TableBody>
-					{#each s.shown as r, i (r.cmd)}
-						{@const key = `${s.id}-${i}-${r.copy}`}
-						<TableBodyRow class={copiedKey === key ? 'copied' : ''}>
-							<TableBodyCell class="cmd w-[46%]" title="Copy" onclick={(/** @type {Event} */ e) => copy(key, r.copy, e)}><code>{@html highlight(r.copy, 'dcl')}</code></TableBodyCell>
-							<TableBodyCell>{@html r.desc}</TableBodyCell>
-						</TableBodyRow>
-					{/each}
-				</TableBody>
-			</Table>
-		</div>
-		{#if s.after}<Callout kind="info"><p>{@html s.after}</p></Callout>{/if}
+<div class="wrap">
+	<section class="section" id="basics" bind:this={staticEls.basics} hidden={staticHit.basics === false}>
+	    <h2>How VMS Thinks</h2>
+	    <Card class="gap-3.5 p-[18px]">
+	      <div class="spec-line">
+	        <div class="spec-parts" aria-label="File specification anatomy">
+	          <span><b class="hl-var">MYNODE::</b><small>DECnet node</small></span>
+	          <span><b class="hl-num">DKA0:</b><small>device</small></span>
+	          <span><b class="hl-path">[SYSTEM.NOTES]</b><small>directory</small></span>
+	          <span><b class="hl-str">TODO</b><small>name</small></span>
+	          <span><b class="hl-flag">.TXT</b><small>type</small></span>
+	          <span><b class="hl-cmd">;3</b><small>version</small></span>
+	        </div>
+	      </div>
+	      <p>A full file specification. You usually type only the parts you need: <code>TODO.TXT</code> means the newest version in your current directory. The node is a DECnet node name or address, not an IP host name, and can carry a quoted user name and password for the remote system: <code>MYNODE"JDOE password"::</code>.</p>
+	    </Card>
+	    <div class="notes">
+	      {#each notes as [title, body] (title)}
+	        <Card><h3>{title}</h3><p class="text-sm text-muted">{@html body}</p></Card>
+	      {/each}
+	    </div>
 	</section>
-{/snippet}
 
-<section id="keys" bind:this={staticEls.keys} hidden={staticHit.keys === false}>
-    <h2>Keys at the <code>$</code> Prompt</h2>
-    <p class="intro">With the usual terminal settings. Command recall and line editing depend on the terminal's line-editing mode (<code>HELP SET TERMINAL /EDIT_MODE</code>), and <code>Ctrl-Y</code> and <code>Ctrl-T</code> can be turned off with <code>SET NOCONTROL</code>.</p>
-    <div class="keys">
-      {#each keys as [key, what] (key)}
-        <div><Kbd>{key}</Kbd><span>{what}</span></div>
-      {/each}
-    </div>
-</section>
+	{#each helpSection as s (s.id)}
+		{@render table(s)}
+	{/each}
 
-{#each otherSections as s (s.id)}
-	{@render table(s)}
-{/each}
+	{#snippet table(/** @type {(typeof filtered)[number]} */ s)}
+		<section class="section" id={s.id} hidden={term !== '' && s.shown.length === 0}>
+			<h2>{@html s.title}</h2>
+			{#if s.intro}<p class="intro">{@html s.intro}</p>{/if}
+			<div class="cmd-table">
+				<Table hoverable>
+					<TableHead>{#each s.heads as h (h)}<TableHeadCell>{h}</TableHeadCell>{/each}</TableHead>
+					<TableBody>
+						{#each s.shown as r, i (r.cmd)}
+							{@const key = `${s.id}-${i}-${r.copy}`}
+							<TableBodyRow class={copiedKey === key ? 'copied' : ''}>
+								<TableBodyCell class="cmd w-[46%]" title="Copy" onclick={(/** @type {Event} */ e) => copy(key, r.copy, e)}><code>{@html highlight(r.copy, 'dcl')}</code></TableBodyCell>
+								<TableBodyCell>{@html r.desc}</TableBodyCell>
+							</TableBodyRow>
+						{/each}
+					</TableBody>
+				</Table>
+			</div>
+			{#if s.after}<Callout kind="info"><p>{@html s.after}</p></Callout>{/if}
+		</section>
+	{/snippet}
 
-{#if nothing}<p class="empty">No commands match that filter.</p>{/if}
+	<section class="section" id="keys" bind:this={staticEls.keys} hidden={staticHit.keys === false}>
+	    <h2>Keys at the <code>$</code> Prompt</h2>
+	    <p class="intro">With the usual terminal settings. Command recall and line editing depend on the terminal's line-editing mode (<code>HELP SET TERMINAL /EDIT_MODE</code>), and <code>Ctrl-Y</code> and <code>Ctrl-T</code> can be turned off with <code>SET NOCONTROL</code>.</p>
+	    <div class="keys">
+	      {#each keys as [key, what] (key)}
+	        <div><Kbd>{key}</Kbd><span>{what}</span></div>
+	      {/each}
+	    </div>
+	</section>
 
-<footer class="page-footer">
-	For depth, use <code>HELP</code> on the VM itself, or VSI's documentation at <a href="https://docs.vmssoftware.com/" target="_blank" rel="noopener">docs.vmssoftware.com</a>.
-</footer>
+	{#each otherSections as s (s.id)}
+		{@render table(s)}
+	{/each}
+
+	{#if nothing}<p class="empty">No commands match that filter.</p>{/if}
+
+	<p class="page-note">
+		For depth, use <code>HELP</code> on the VM itself, or VSI's documentation at <a href="https://docs.vmssoftware.com/" target="_blank" rel="noopener">docs.vmssoftware.com</a>.
+	</p>
+</div>

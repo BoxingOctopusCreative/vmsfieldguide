@@ -1,16 +1,26 @@
 <script>
-	// The filter box at the top of the command pages: a Flowbite input with a Lucide search icon,
-	// and a badge with the match count.
-	import { Input, Badge } from 'flowbite-svelte';
+	// The filter box at the top of a page, with the match count. "/" jumps to it from anywhere on the page.
 	import { Search } from '@lucide/svelte';
 
 	/** @type {{ value: string, placeholder: string, label: string, count: string }} */
 	let { value = $bindable(''), placeholder, label, count } = $props();
+	let input = $state(/** @type {HTMLInputElement | undefined} */ (undefined));
+
+	function onkeydown(/** @type {KeyboardEvent} */ e) {
+		const typing = e.target instanceof HTMLElement && (e.target.isContentEditable || e.target.matches('input, textarea, select'));
+		if (e.key !== '/' || typing || e.metaKey || e.ctrlKey || e.altKey) return;
+		e.preventDefault();
+		input?.focus();
+	}
 </script>
 
-<div class="flex items-center gap-3 pt-2.5">
-	<Input type="search" bind:value {placeholder} autocomplete="off" aria-label={label} class="ps-9 text-[15px]" wrapperClass="min-w-0 flex-1">
-		{#snippet left()}<Search size={16} class="text-muted" aria-hidden="true" />{/snippet}
-	</Input>
-	<Badge color="gray" large class="shrink-0 whitespace-nowrap">{count}</Badge>
-</div>
+<svelte:window {onkeydown} />
+
+<search class="search">
+	<label>
+		<Search size={16} aria-hidden="true" />
+		<input bind:this={input} type="search" bind:value {placeholder} autocomplete="off" aria-label={label} />
+		<kbd aria-hidden="true">/</kbd>
+	</label>
+	<span class="count" aria-live="polite">{count}</span>
+</search>

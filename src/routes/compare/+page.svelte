@@ -57,42 +57,44 @@
 	<SectionLinks links={groups.map((g) => /** @type {[string, string]} */ ([g.id, g.title]))} />
 </StickyBar>
 
-{#each filtered as g (g.id)}
-	<section id={g.id} hidden={term !== '' && g.shown.length === 0}>
-		<h2>{g.title}</h2>
-		{#if g.intro}<p class="intro">{g.intro}</p>{/if}
-		<div class="cmd-table compare">
-			<Table hoverable>
-				<TableHead><TableHeadCell>DCL</TableHeadCell><TableHeadCell>Unix</TableHeadCell><TableHeadCell>Notes</TableHeadCell></TableHead>
-				<TableBody>
-					{#each g.shown as r (r.dcl)}
-						{@const k = `${g.id}:${r.dcl}`}
-						<TableBodyRow>
-							{#if copyable(r.dcl)}
-								<TableBodyCell class="cmd dcl {copiedKey === k + ':d' ? 'copied' : ''}" title="Copy" onclick={(/** @type {Event} */ e) => copy(k + ':d', r.dcl, e)}><code>{@html highlight(r.dcl, 'dcl')}</code></TableBodyCell>
-							{:else}
-								<TableBodyCell class="cmd dcl static"><code>{r.dcl}</code></TableBodyCell>
-							{/if}
-							{#if copyable(r.unix)}
-								<TableBodyCell class="cmd unixcmd {copiedKey === k + ':u' ? 'copied' : ''}" title="Copy" onclick={(/** @type {Event} */ e) => copy(k + ':u', r.unix, e)}><code>{@html highlight(r.unix, 'shell')}</code></TableBodyCell>
-							{:else}
-								<TableBodyCell class="cmd unixcmd static"><code>{r.unix}</code></TableBodyCell>
-							{/if}
-							<TableBodyCell class="note">{#if r.note}{@html renderNote(r.note)}{/if}</TableBodyCell>
-						</TableBodyRow>
-					{/each}
-				</TableBody>
-			</Table>
-		</div>
-	</section>
-{/each}
+<div class="wrap">
+	{#each filtered as g (g.id)}
+		<section class="section" id={g.id} hidden={term !== '' && g.shown.length === 0}>
+			<h2>{g.title}</h2>
+			{#if g.intro}<p class="intro">{g.intro}</p>{/if}
+			<div class="cmd-table compare">
+				<Table hoverable>
+					<TableHead><TableHeadCell>DCL</TableHeadCell><TableHeadCell>Unix</TableHeadCell><TableHeadCell>Notes</TableHeadCell></TableHead>
+					<TableBody>
+						{#each g.shown as r (r.dcl)}
+							{@const k = `${g.id}:${r.dcl}`}
+							<TableBodyRow>
+								{#if copyable(r.dcl)}
+									<TableBodyCell class="cmd dcl {copiedKey === k + ':d' ? 'copied' : ''}" title="Copy" onclick={(/** @type {Event} */ e) => copy(k + ':d', r.dcl, e)}><code>{@html highlight(r.dcl, 'dcl')}</code></TableBodyCell>
+								{:else}
+									<TableBodyCell class="cmd dcl static"><code>{r.dcl}</code></TableBodyCell>
+								{/if}
+								{#if copyable(r.unix)}
+									<TableBodyCell class="cmd unixcmd {copiedKey === k + ':u' ? 'copied' : ''}" title="Copy" onclick={(/** @type {Event} */ e) => copy(k + ':u', r.unix, e)}><code>{@html highlight(r.unix, 'shell')}</code></TableBodyCell>
+								{:else}
+									<TableBodyCell class="cmd unixcmd static"><code>{r.unix}</code></TableBodyCell>
+								{/if}
+								<TableBodyCell class="remark">{#if r.note}{@html renderNote(r.note)}{/if}</TableBodyCell>
+							</TableBodyRow>
+						{/each}
+					</TableBody>
+				</Table>
+			</div>
+		</section>
+	{/each}
 
-{#if term && shownCount === 0}<p class="empty">No commands match that filter.</p>{/if}
+	{#if term && shownCount === 0}<p class="empty">No commands match that filter.</p>{/if}
 
-<footer class="page-footer">
-	Unix commands are shown in their common Linux form; macOS differences are in the notes. Check <code>HELP</code> on VMS and
-	<code>man</code> on Unix for the full options.
-</footer>
+	<p class="page-note">
+		Unix commands are shown in their common Linux form; macOS differences are in the notes. Check <code>HELP</code> on VMS and
+		<code>man</code> on Unix for the full options.
+	</p>
+</div>
 
 <style>
 	/* The table cells are Flowbite components, so these reach them with :global inside .compare. */
@@ -109,7 +111,7 @@
 		color: var(--muted);
 		font-weight: 400;
 	}
-	.compare :global(td.note) {
+	.compare :global(td.remark) {
 		color: var(--muted);
 		font-size: 13px;
 	}
@@ -125,7 +127,7 @@
 			text-transform: uppercase;
 			color: var(--muted);
 		}
-		.compare :global(td.note:empty) {
+		.compare :global(td.remark:empty) {
 			display: none;
 		}
 	}
