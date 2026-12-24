@@ -1,6 +1,7 @@
 {
 	"name": "vmsfieldguide",
 	"private": true,
+	"license": "(CC-BY-NC-SA-4.0 AND MIT AND MPL-2.0)",
 	"version": "0.1.0",
 	"type": "module",
 	"imports": {

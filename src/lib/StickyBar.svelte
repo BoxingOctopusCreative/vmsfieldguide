@@ -11,5 +11,5 @@
 </script>
 
 <div class="sticky-bar" bind:clientHeight={h}>
-	{@render children()}
+	<div class="wrap">{@render children()}</div>
 </div>

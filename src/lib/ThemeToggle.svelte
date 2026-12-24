@@ -1,6 +1,5 @@
 <script>
 	import { onMount } from 'svelte';
-	import { Button } from 'flowbite-svelte';
 	import { Sun, Moon } from '@lucide/svelte';
 
 	// Follows the system setting until the user picks a theme; the choice is then remembered.
@@ -33,7 +32,7 @@
 </script>
 
 <!-- Both icons render; the dark: variant picks one from the page theme, so it's right before hydration. -->
-<Button color="alternative" size="xs" class="p-2" onclick={toggle} aria-label={label} title={label}>
+<button type="button" class="icon-btn" onclick={toggle} aria-label={label} title={label}>
 	<Sun size={18} aria-hidden="true" class="hidden dark:block" />
 	<Moon size={18} aria-hidden="true" class="block dark:hidden" />
-</Button>
+</button>

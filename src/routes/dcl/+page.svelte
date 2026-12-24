@@ -132,93 +132,95 @@
 	OpenVMS behind it, so nothing you type can break anything. Your files are kept in this browser until you reset the disk.
 </Banner>
 
-<SectionLinks links={[['simulator', 'Simulator'], ['try', 'Things to Try'], ['keys', 'Keys'], ['covers', 'What It Covers'], ['limits', 'What It Doesn’t Cover']]} />
+<div class="wrap">
+	<SectionLinks links={[['simulator', 'Simulator'], ['try', 'Things to Try'], ['keys', 'Keys'], ['covers', 'What It Covers'], ['limits', 'What It Doesn’t Cover']]} />
 
-<section id="simulator" aria-label="Simulator">
-	<DclTerminal bind:this={term} />
-	<p class="text-sm text-muted">
-		It starts at power-on: type <code>BOOT</code> at the <code>BOOTMGR&gt;</code> prompt, or use Skip boot. Log in as
-		<code>DEMO</code>, password <code>VMS</code>. Messages that start with <code>%SIM</code> come from the simulator, not from OpenVMS. For the real thing, see
-		<a href={resolve('/get')}>Get OpenVMS</a>.
+	<section class="section" id="simulator" aria-label="Simulator">
+		<DclTerminal bind:this={term} />
+		<p class="text-sm text-muted">
+			It starts at power-on: type <code>BOOT</code> at the <code>BOOTMGR&gt;</code> prompt, or use Skip boot. Log in as
+			<code>DEMO</code>, password <code>VMS</code>. Messages that start with <code>%SIM</code> come from the simulator, not from OpenVMS. For the real thing, see
+			<a href={resolve('/get')}>Get OpenVMS</a>.
+		</p>
+	</section>
+
+	<section class="section" id="try">
+		<h2>Things to Try</h2>
+		<p class="intro">Click a command to run it in the simulator above (it logs you in as DEMO first if needed), or type your own.</p>
+		<div class="notes">
+			{#each tryIt as group (group.title)}
+				<Card class="gap-2">
+					<h3 class="flex items-center gap-2"><group.icon size={18} class="shrink-0 text-accent" aria-hidden="true" />{group.title}</h3>
+					<ul class="grid gap-1.5">
+						{#each group.items as [cmd, note] (cmd)}
+							<li>
+								<button type="button" class="try" onclick={() => term?.run(cmd)} title="Run in the simulator">
+									<Play size={12} class="mt-1 shrink-0 text-accent" aria-hidden="true" />
+									<span class="grid">
+										<code>{cmd}</code>
+										<span class="text-xs text-muted">{note}</span>
+									</span>
+								</button>
+							</li>
+						{/each}
+					</ul>
+				</Card>
+			{/each}
+		</div>
+	</section>
+
+	<section class="section" id="keys">
+		<h2>Keys</h2>
+		<div class="keys">
+			{#each keys as [k, what] (k)}
+				<div><kbd>{k}</kbd><span>{what}</span></div>
+			{/each}
+		</div>
+		<Callout title="Writing a File">
+			<p>
+				<code>EDIT NAME.TXT</code> opens EVE: type, then Ctrl-Z to save. Or type <code>CREATE NAME.TXT</code>, the lines of
+				the file, and Ctrl-Z on a line of its own. On a phone, use the Ctrl-Z and Do buttons above the terminal.
+			</p>
+		</Callout>
+	</section>
+
+	<section class="section" id="covers">
+		<h2>What It Covers</h2>
+		<p class="intro">The parts of DCL a newcomer meets first, which are also what the <a href={resolve('/')}>cheat sheet</a> covers:</p>
+		<Card class="max-w-none gap-2">
+			<ul class="grid gap-1.5 text-sm">
+				{#each covers as c, i (i)}
+					<li class="flex items-start gap-2"><CircleCheck size={16} class="mt-0.5 shrink-0 text-accent" aria-hidden="true" /><span>{@html c}</span></li>
+				{/each}
+			</ul>
+		</Card>
+	</section>
+
+	<section class="section" id="limits">
+		<h2>What It Doesn’t Cover</h2>
+		<p class="intro">Everything below DCL itself. Real OpenVMS commands it doesn't model say so with a <code>%SIM</code> message.</p>
+		<Card class="max-w-none gap-2">
+			<ul class="grid gap-1.5 text-sm">
+				{#each limits as l, i (i)}
+					<li class="flex items-start gap-2"><CircleX size={16} class="mt-0.5 shrink-0 text-warn" aria-hidden="true" /><span>{@html l}</span></li>
+				{/each}
+			</ul>
+		</Card>
+		<Callout kind="info" title="Want the Real Thing?">
+			<p>
+				VSI's free Community License gets you a real OpenVMS x86-64 system to run in a virtual machine. See
+				<a href={resolve('/get')}>Get OpenVMS</a>, then <a href={resolve('/qemu')}>Run It on a Mac</a> or
+				<a href={resolve('/pc')}>Run It on a PC</a>.
+			</p>
+		</Callout>
+	</section>
+
+	<p class="page-note">
+		The simulator was written for this site and is modelled on OpenVMS V9.2-3. The boot screens follow a real V9.2-3 boot
+		under QEMU, shortened. Where it differs from a real system, the real
+		system is right.
 	</p>
-</section>
-
-<section id="try">
-	<h2>Things to Try</h2>
-	<p class="intro">Click a command to run it in the simulator above (it logs you in as DEMO first if needed), or type your own.</p>
-	<div class="notes">
-		{#each tryIt as group (group.title)}
-			<Card class="gap-2">
-				<h3 class="flex items-center gap-2"><group.icon size={18} class="shrink-0 text-accent" aria-hidden="true" />{group.title}</h3>
-				<ul class="grid gap-1.5">
-					{#each group.items as [cmd, note] (cmd)}
-						<li>
-							<button type="button" class="try" onclick={() => term?.run(cmd)} title="Run in the simulator">
-								<Play size={12} class="mt-1 shrink-0 text-accent" aria-hidden="true" />
-								<span class="grid">
-									<code>{cmd}</code>
-									<span class="text-xs text-muted">{note}</span>
-								</span>
-							</button>
-						</li>
-					{/each}
-				</ul>
-			</Card>
-		{/each}
-	</div>
-</section>
-
-<section id="keys">
-	<h2>Keys</h2>
-	<div class="keys">
-		{#each keys as [k, what] (k)}
-			<div><kbd>{k}</kbd><span>{what}</span></div>
-		{/each}
-	</div>
-	<Callout title="Writing a File">
-		<p>
-			<code>EDIT NAME.TXT</code> opens EVE: type, then Ctrl-Z to save. Or type <code>CREATE NAME.TXT</code>, the lines of
-			the file, and Ctrl-Z on a line of its own. On a phone, use the Ctrl-Z and Do buttons above the terminal.
-		</p>
-	</Callout>
-</section>
-
-<section id="covers">
-	<h2>What It Covers</h2>
-	<p class="intro">The parts of DCL a newcomer meets first, which are also what the <a href={resolve('/')}>cheat sheet</a> covers:</p>
-	<Card class="max-w-none gap-2">
-		<ul class="grid gap-1.5 text-sm">
-			{#each covers as c, i (i)}
-				<li class="flex items-start gap-2"><CircleCheck size={16} class="mt-0.5 shrink-0 text-accent" aria-hidden="true" /><span>{@html c}</span></li>
-			{/each}
-		</ul>
-	</Card>
-</section>
-
-<section id="limits">
-	<h2>What It Doesn’t Cover</h2>
-	<p class="intro">Everything below DCL itself. Real OpenVMS commands it doesn't model say so with a <code>%SIM</code> message.</p>
-	<Card class="max-w-none gap-2">
-		<ul class="grid gap-1.5 text-sm">
-			{#each limits as l, i (i)}
-				<li class="flex items-start gap-2"><CircleX size={16} class="mt-0.5 shrink-0 text-warn" aria-hidden="true" /><span>{@html l}</span></li>
-			{/each}
-		</ul>
-	</Card>
-	<Callout kind="info" title="Want the Real Thing?">
-		<p>
-			VSI's free Community License gets you a real OpenVMS x86-64 system to run in a virtual machine. See
-			<a href={resolve('/get')}>Get OpenVMS</a>, then <a href={resolve('/qemu')}>Run It on a Mac</a> or
-			<a href={resolve('/pc')}>Run It on a PC</a>.
-		</p>
-	</Callout>
-</section>
-
-<footer class="page-footer">
-	The simulator was written for this site and is modelled on OpenVMS V9.2-3. The boot screens follow a real V9.2-3 boot
-	under QEMU, shortened. Where it differs from a real system, the real
-	system is right.
-</footer>
+</div>
 
 <style>
 	.try {

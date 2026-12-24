@@ -43,60 +43,62 @@
 	from and what makes it different.
 </Banner>
 
-<SectionLinks links={[['timeline', 'Timeline'], ['ideas', 'Key Ideas'], ['name', 'The Name'], ['today', 'OpenVMS Today']]} />
+<div class="wrap">
+	<SectionLinks links={[['timeline', 'Timeline'], ['ideas', 'Key Ideas'], ['name', 'The Name'], ['today', 'OpenVMS Today']]} />
 
-<section id="timeline">
-	<h2>Timeline</h2>
-	<ol class="timeline">
-		{#each timeline as [year, text] (year)}
-			<li><span class="year">{year}</span><span>{@html text}</span></li>
-		{/each}
-	</ol>
-</section>
+	<section class="section" id="timeline">
+		<h2>Timeline</h2>
+		<ol class="timeline">
+			{#each timeline as [year, text] (year)}
+				<li><span class="year">{year}</span><span>{@html text}</span></li>
+			{/each}
+		</ol>
+	</section>
 
-<section id="ideas">
-	<h2>Key Ideas</h2>
-	<p class="intro">Features designed in from the start, many of which still shape how VMS feels to use.</p>
-	<div class="notes">
-		{#each ideas as idea (idea.title)}
-			<Card class="gap-2">
-				<h3 class="flex items-center gap-2"><idea.icon size={18} class="shrink-0 text-accent" aria-hidden="true" />{idea.title}</h3>
-				<p class="text-sm">{@html idea.text}</p>
-			</Card>
-		{/each}
-	</div>
-	<p>For how these compare with Linux today, see <a href={resolve('/why')}>Why VMS?</a></p>
-</section>
+	<section class="section" id="ideas">
+		<h2>Key Ideas</h2>
+		<p class="intro">Features designed in from the start, many of which still shape how VMS feels to use.</p>
+		<div class="notes">
+			{#each ideas as idea (idea.title)}
+				<Card class="gap-2">
+					<h3 class="flex items-center gap-2"><idea.icon size={18} class="shrink-0 text-accent" aria-hidden="true" />{idea.title}</h3>
+					<p class="text-sm">{@html idea.text}</p>
+				</Card>
+			{/each}
+		</div>
+		<p>For how these compare with Linux today, see <a href={resolve('/why')}>Why VMS?</a></p>
+	</section>
 
-<section id="name">
-	<h2>The Name</h2>
-	<p>
-		VMS stands for <strong>Virtual Memory System</strong>, after the virtual memory design it shared with the VAX hardware
-		(Virtual Address eXtension). It was called VAX/VMS until 1991, when it became OpenVMS. People still call it “VMS”.
+	<section class="section" id="name">
+		<h2>The Name</h2>
+		<p>
+			VMS stands for <strong>Virtual Memory System</strong>, after the virtual memory design it shared with the VAX hardware
+			(Virtual Address eXtension). It was called VAX/VMS until 1991, when it became OpenVMS. People still call it “VMS”.
+		</p>
+		<p>
+			Dave Cutler later led the design of Microsoft's Windows NT, and the two systems share a number of ideas. A well-known
+			joke notes that shifting each letter of “VMS” along by one gives “WNT”; it's a coincidence, but it stuck.
+		</p>
+	</section>
+
+	<section class="section" id="today">
+		<h2>OpenVMS Today</h2>
+		<p>
+			VSI develops and sells OpenVMS for x86-64, Integrity and Alpha systems. The x86-64 version runs in virtual machines and
+			on supported servers, which means anyone can try it on a laptop. Most users are organisations keeping long-lived
+			systems running, plus a community of hobbyists and former DEC people.
+		</p>
+		<p>
+			To try it yourself, start with <a href={resolve('/get')}>Get OpenVMS</a>, then
+			<a href={resolve('/qemu')}>Run It on a Mac</a> or <a href={resolve('/pc')}>Run It on a PC</a>, and keep the
+			<a href={resolve('/')}>cheat sheet</a> handy.
+		</p>
+	</section>
+
+	<p class="page-note">
+		Written in November 2026. Dates are given to the year; sources sometimes differ by a few months.
 	</p>
-	<p>
-		Dave Cutler later led the design of Microsoft's Windows NT, and the two systems share a number of ideas. A well-known
-		joke notes that shifting each letter of “VMS” along by one gives “WNT”; it's a coincidence, but it stuck.
-	</p>
-</section>
-
-<section id="today">
-	<h2>OpenVMS Today</h2>
-	<p>
-		VSI develops and sells OpenVMS for x86-64, Integrity and Alpha systems. The x86-64 version runs in virtual machines and
-		on supported servers, which means anyone can try it on a laptop. Most users are organisations keeping long-lived
-		systems running, plus a community of hobbyists and former DEC people.
-	</p>
-	<p>
-		To try it yourself, start with <a href={resolve('/get')}>Get OpenVMS</a>, then
-		<a href={resolve('/qemu')}>Run It on a Mac</a> or <a href={resolve('/pc')}>Run It on a PC</a>, and keep the
-		<a href={resolve('/')}>cheat sheet</a> handy.
-	</p>
-</section>
-
-<footer class="page-footer">
-	Written in November 2026. Dates are given to the year; sources sometimes differ by a few months.
-</footer>
+</div>
 
 <style>
 	.timeline {

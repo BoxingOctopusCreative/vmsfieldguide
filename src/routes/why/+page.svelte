@@ -21,60 +21,62 @@
 	VMS's design choices are still hard to match. For the commands side by side, see <a href={resolve('/compare')}>VMS vs. Unix</a>.
 </Banner>
 
-<SectionLinks links={[['edges', 'Where VMS Still Leads'], ['linux', 'Where Linux Wins'], ['where', 'Where VMS Still Runs'], ['bottom', 'The Bottom Line']]} />
+<div class="wrap">
+	<SectionLinks links={[['edges', 'Where VMS Still Leads'], ['linux', 'Where Linux Wins'], ['where', 'Where VMS Still Runs'], ['bottom', 'The Bottom Line']]} />
 
-<section id="edges">
-	<h2>Where VMS Still Leads</h2>
-	<p class="intro">These come from features designed into the operating system from the start, rather than added later.</p>
-	<div class="notes edges">
-		{#each edges as e, i (e.title)}
-			{@const Icon = edgeIcons[i]}
-			<Card class="gap-2">
-				<h3 class="flex items-center gap-2"><Icon size={18} class="shrink-0 text-accent" aria-hidden="true" />{e.title}</h3>
-				<p class="text-sm">{@html e.vms}</p>
-				<p class="linux"><span>Linux today</span>{@html e.linux}</p>
-			</Card>
-		{/each}
-	</div>
-</section>
+	<section class="section" id="edges">
+		<h2>Where VMS Still Leads</h2>
+		<p class="intro">These come from features designed into the operating system from the start, rather than added later.</p>
+		<div class="notes edges">
+			{#each edges as e, i (e.title)}
+				{@const Icon = edgeIcons[i]}
+				<Card class="gap-2">
+					<h3 class="flex items-center gap-2"><Icon size={18} class="shrink-0 text-accent" aria-hidden="true" />{e.title}</h3>
+					<p class="text-sm">{@html e.vms}</p>
+					<p class="linux"><span>Linux today</span>{@html e.linux}</p>
+				</Card>
+			{/each}
+		</div>
+	</section>
 
-<section id="linux">
-	<h2>Where Linux Wins</h2>
-	<List class="grid max-w-[75ch] list-none gap-2.5">
-		{#each linuxWins as w, i (i)}
-			<Li class="flex items-start gap-2"><CircleCheck size={17} class="mt-0.5 shrink-0 text-accent" aria-hidden="true" /><span>{@html w}</span></Li>
-		{/each}
-	</List>
-</section>
+	<section class="section" id="linux">
+		<h2>Where Linux Wins</h2>
+		<List class="grid max-w-[75ch] list-none gap-2.5">
+			{#each linuxWins as w, i (i)}
+				<Li class="flex items-start gap-2"><CircleCheck size={17} class="mt-0.5 shrink-0 text-accent" aria-hidden="true" /><span>{@html w}</span></Li>
+			{/each}
+		</List>
+	</section>
 
-<section id="where">
-	<h2>Where VMS Still Runs</h2>
-	<p class="intro">Mostly in systems that have to stay up and rarely change, where a proven platform is worth more than a fashionable one:</p>
-	<List class="grid max-w-[75ch] list-none gap-2">
-		{#each stillRuns as s (s)}
-			<Li class="flex items-start gap-2"><Building2 size={17} class="mt-0.5 shrink-0 text-muted" aria-hidden="true" /><span>{s}</span></Li>
-		{/each}
-	</List>
-</section>
+	<section class="section" id="where">
+		<h2>Where VMS Still Runs</h2>
+		<p class="intro">Mostly in systems that have to stay up and rarely change, where a proven platform is worth more than a fashionable one:</p>
+		<List class="grid max-w-[75ch] list-none gap-2">
+			{#each stillRuns as s (s)}
+				<Li class="flex items-start gap-2"><Building2 size={17} class="mt-0.5 shrink-0 text-muted" aria-hidden="true" /><span>{s}</span></Li>
+			{/each}
+		</List>
+	</section>
 
-<section id="bottom">
-	<h2>The Bottom Line</h2>
-	<p>
-		VMS's lasting advantages are integrated clustering, long-term stability and a consistent, conservative design. They
-		matter most for systems that must not go down and must not change, which is exactly where VMS is still found. For
-		almost anything new, Linux wins on ecosystem, cost and flexibility.
+	<section class="section" id="bottom">
+		<h2>The Bottom Line</h2>
+		<p>
+			VMS's lasting advantages are integrated clustering, long-term stability and a consistent, conservative design. They
+			matter most for systems that must not go down and must not change, which is exactly where VMS is still found. For
+			almost anything new, Linux wins on ecosystem, cost and flexibility.
+		</p>
+		<p>
+			If you're starting out, the <a href={resolve('/')}>cheat sheet</a> covers the everyday commands, and
+			<a href={resolve('/qemu')}>Run It on a Mac</a> or <a href={resolve('/pc')}>Run It on a PC</a> gets you a VMS
+			system to try them on.
+		</p>
+	</section>
+
+	<p class="page-note">
+		Written in November 2026, comparing OpenVMS x86-64 V9.2-3 with current Linux. Details change; check vendor documentation
+		before relying on any of this for a decision.
 	</p>
-	<p>
-		If you're starting out, the <a href={resolve('/')}>cheat sheet</a> covers the everyday commands, and
-		<a href={resolve('/qemu')}>Run It on a Mac</a> or <a href={resolve('/pc')}>Run It on a PC</a> gets you a VMS
-		system to try them on.
-	</p>
-</section>
-
-<footer class="page-footer">
-	Written in November 2026, comparing OpenVMS x86-64 V9.2-3 with current Linux. Details change; check vendor documentation
-	before relying on any of this for a decision.
-</footer>
+</div>
 
 <style>
 	.linux {
