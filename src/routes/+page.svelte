@@ -1,4 +1,5 @@
 <script>
+	import About from '#lib/About.svelte';
 	import Banner from '#lib/Banner.svelte';
 	import Seo from '#lib/Seo.svelte';
 	import StickyBar from '#lib/StickyBar.svelte';
@@ -6,6 +7,7 @@
 	import SectionLinks from '#lib/SectionLinks.svelte';
 	import Callout from '#lib/Callout.svelte';
 	import { Card, Kbd, Table, TableHead, TableHeadCell, TableBody, TableBodyRow, TableBodyCell } from 'flowbite-svelte';
+	import { about } from '#lib/about.js';
 	import { sections } from '#lib/sections.js';
 	import { copyText } from '#lib/copy.js';
 	import { highlight } from '#lib/highlight.js';
@@ -38,7 +40,7 @@
 	}
 
 	const sectionLinks = /** @type {Array<[string, string]>} */ ([
-		['basics', 'Basics'], ['help', 'Help'], ['keys', 'Keys'], ['files', 'Files'], ['dirs', 'Directories'], ['info', 'System Info'],
+		['what-and-why', 'What & Why'], ['basics', 'Basics'], ['help', 'Help'], ['keys', 'Keys'], ['files', 'Files'], ['dirs', 'Directories'], ['info', 'System Info'],
 		['procs', 'Processes & Batch'], ['symbols', 'Symbols & Logicals'], ['users', 'Users'], ['net', 'TCP/IP & SSH'],
 		['admin', 'Admin & Shutdown']
 	]);
@@ -72,6 +74,11 @@
 </StickyBar>
 
 <div class="wrap">
+	<section class="section" id="what-and-why" bind:this={staticEls['what-and-why']} hidden={staticHit['what-and-why'] === false}>
+		<h2>{about.title}</h2>
+		<About />
+	</section>
+
 	<section class="section" id="basics" bind:this={staticEls.basics} hidden={staticHit.basics === false}>
 	    <h2>How VMS Thinks</h2>
 	    <Card class="gap-3.5 p-[18px]">
